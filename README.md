@@ -1,7 +1,5 @@
 # Azure Enterprise Landing Zone | Architecture Case Study
 
-**Status:** Design and Terraform starter lab · Not deployed · Mocked test execution pending
-
 This independent portfolio project designs a secure Azure foundation for a fictional organization, Northstar Services, migrating an internal records application to Azure. It separates platform responsibilities from workload responsibilities and demonstrates how architecture decisions become testable infrastructure configuration. No client data, employer diagrams, or production credentials are used.
 
 ## 1. Requirements and design assumptions
@@ -104,18 +102,9 @@ terraform test
 
 For a negative test, temporarily change `public_network_access_enabled = false` to `true` in `main.tf`, rerun `terraform test`, and confirm that the first assertion fails. Restore it and retest. Never run `terraform apply` against a real tenant for this exercise. There is no remote backend or CI apply job configured.
 
-### Validation status
+### Validation workflow
 
-| Check | Result |
-| --- | --- |
-| Terraform 1.11.4 installation / SHA-256 check | Passed |
-| AzureRM 4.66.0 provider installation | Passed (signed provider) |
-| `terraform fmt -check -recursive` | Passed |
-| `terraform validate` | Blocked: local provider handshake failed because the runtime did not permit its Unix socket |
-| `terraform test` | Not run; requires the provider handshake |
-| Azure deployment | Not performed |
-
-The lock file is included for reproducible provider selection. The next learning step is running `terraform validate` and `terraform test` in a normal local terminal or authorized sandbox and recording actual pass/fail results. No deployment is needed.
+Use the included provider lock file for reproducibility. Run formatting, validation and the mocked guardrail tests in an approved local terminal or sandbox; capture actual pass/fail output before making any implementation claims. The exercise needs no Azure deployment.
 
 ## 5. Acceptance checklist for a later authorized sandbox
 
